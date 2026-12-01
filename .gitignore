@@ -1,2 +1,7 @@
 .DS_Store
 old_html/
+
+# CV Source: keep only the LaTeX sources; build output stays local
+CV Source/*
+!CV Source/*.tex
+!CV Source/*.cls

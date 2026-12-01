@@ -29,7 +29,7 @@ The repository doubles as my [personal webpage](https://andreaspanayi8.github.io
 
 ## Publications
 
-- *Listing Even Cycles Faster than the Submodular-Width Barrier* — Vasileios Nakos, Hung Q. Ngo, Andreas Panayi. [arXiv preprint](https://arxiv.org/abs/2605.30564), submitted to SIGMOD/PODS.
+- *Listing Even Cycles Faster than the Submodular-Width Barrier* — Vasileios Nakos, Hung Q. Ngo, Andreas Panayi. *Proc. ACM Manag. Data* 4(5), SIGMOD/PODS 2027. [ACM DL](https://doi.org/10.1145/3850140) · [arXiv](https://arxiv.org/abs/2605.30564).
 - *Faster Even-Cycle Listing via Unbalanced Supersaturation* — MSc thesis, NKUA. [Pergamos record](https://pergamos.lib.uoa.gr/en/item/uoadl:5402752).
 
 ## How the site is built
