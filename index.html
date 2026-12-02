@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Apply a saved theme before first paint, so a dark-theme choice doesn't flash light -->
+<script>try{var t=localStorage.getItem('theme-choice');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <!-- Primary Meta Tags -->
 <title>Andreas Panayi — Theoretical Computer Scientist & Systems Engineer</title>
 <meta name="title" content="Andreas Panayi — Theoretical Computer Scientist & Systems Engineer" />
@@ -245,9 +247,6 @@
   .research-row:last-child { border-bottom: none; }
   .r-title { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 500; color: var(--ink); width: 30%; }
   .r-desc { font-size: 14px; color: var(--ink-soft); text-align: right; width: 65%; line-height: 1.5; }
-  .r-meta { display: block; margin-top: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 400; color: var(--teal); letter-spacing: 0.08em; text-transform: uppercase; }
-  .r-link { color: var(--gold); text-decoration: none; white-space: nowrap; }
-  .r-link:hover { text-decoration: underline; }
 
   .filters{display:flex;gap:12px;margin-bottom:40px;flex-wrap:wrap}
   .filter-btn{padding:8px 16px;border-radius:100px;border:1px solid var(--line-strong);background:transparent;color:var(--ink-soft);cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;transition:all .25s;}
@@ -377,6 +376,7 @@
   .contact-info{ margin-top:60px;display:flex;justify-content:center;gap:40px;flex-wrap:wrap; font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted); }
   .contact-info a{color:var(--ink-soft);text-decoration:none;transition:color .25s;display:flex;align-items:center;gap:10px}
   .contact-info a:hover{color:var(--gold)}
+  .contact-info .contact-loc{color:var(--ink-soft);display:flex;align-items:center;gap:10px}
   .contact-info i{color:var(--gold)}
 
   footer{ padding:30px 5vw;border-top:1px solid var(--line); display:flex;justify-content:space-between;align-items:center; font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted); letter-spacing:0.1em;text-transform:uppercase; }
@@ -403,11 +403,18 @@
     position:fixed;top:0;right:0;height:100vh;width:300px;
     background:linear-gradient(180deg, var(--bg-2), var(--bg)); 
     border-left:1px solid var(--line); z-index:150;
-    transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1); 
+    transform:translateX(100%);
+    /* Closed: hidden after the slide-out finishes, so its shadow doesn't bleed onto the page edge
+       and its links drop out of the Tab order */
+    visibility:hidden;
+    transition:transform .4s cubic-bezier(.16,1,.3,1), visibility 0s linear .4s;
     padding:24px; display:flex; flex-direction:column; gap:16px;
+  }
+  .mobile-drawer.open{
+    transform:translateX(0); visibility:visible;
+    transition:transform .4s cubic-bezier(.16,1,.3,1), visibility 0s;
     box-shadow: -10px 0 30px rgba(0,0,0,0.2);
   }
-  .mobile-drawer.open{transform:translateX(0)}
   .drawer-header {
     display:flex; justify-content:space-between; align-items:center;
     padding-bottom:16px; border-bottom:1px solid var(--line);
@@ -493,7 +500,7 @@
       <div class="file-modal-actions">
         <a href="#" id="fileModalDownload" download class="btn-modal"><i class="fas fa-download"></i> Download</a>
         <a href="#" id="fileModalOpen" target="_blank" class="btn-modal"><i class="fas fa-external-link-alt"></i> Open</a>
-        <button onclick="closeFileModal()" class="btn-modal btn-modal-close"><i class="fas fa-times"></i></button>
+        <button onclick="closeFileModal()" class="btn-modal btn-modal-close" aria-label="Close preview"><i class="fas fa-times"></i></button>
       </div>
     </div>
     <div class="file-modal-body" id="fileModalBody">
@@ -516,7 +523,7 @@
 <aside class="mobile-drawer" id="mobileDrawer">
   <div class="drawer-header">
     <span>Menu</span>
-    <button class="drawer-close" id="drawerClose"><i class="fas fa-times"></i></button>
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu"><i class="fas fa-times"></i></button>
   </div>
   <nav class="drawer-nav">
     <a href="#about" class="drawer-link">About</a>
@@ -531,11 +538,11 @@
     <a href="#contact" class="drawer-link">Contact</a>
   </nav>
   <div class="drawer-footer">
-    <a href="mailto:andreaspanayi8@gmail.com"><i class="fas fa-envelope"></i></a>
-    <a href="https://github.com/andreaspanayi8" target="_blank"><i class="fab fa-github"></i></a>
-    <a href="https://www.linkedin.com/in/antreas-panagi/" target="_blank"><i class="fab fa-linkedin"></i></a>
-    <a href="https://scholar.google.com/citations?user=ZMQ-fdQAAAAJ&hl=en&oi=ao" target="_blank"><i class="fas fa-graduation-cap"></i></a>
-    <a href="https://orcid.org/0009-0007-2703-5130" target="_blank"><i class="fab fa-orcid"></i></a>
+    <a href="mailto:andreaspanayi8@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    <a href="https://github.com/andreaspanayi8" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+    <a href="https://www.linkedin.com/in/antreas-panagi/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    <a href="https://scholar.google.com/citations?user=ZMQ-fdQAAAAJ&hl=en&oi=ao" target="_blank" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+    <a href="https://orcid.org/0009-0007-2703-5130" target="_blank" aria-label="ORCID"><i class="fab fa-orcid"></i></a>
   </div>
 </aside>
 
@@ -556,13 +563,13 @@
     <a href="#library">Library</a>
   </div>
   <div class="nav-actions">
-    <button class="nav-cta" id="openCmd" title="Open Command Palette (Ctrl+K)">
+    <button class="nav-cta" id="openCmd" title="Open Command Palette (Ctrl+K)" aria-label="Open command palette">
       <i class="fas fa-terminal"></i>
     </button>
-    <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+    <button class="theme-toggle" id="themeToggle" title="Toggle Theme" aria-label="Toggle theme">
       <i class="fas fa-sun" id="themeIcon"></i>
     </button>
-    <button class="menu-toggle" id="menuToggle" title="Menu"><i class="fas fa-bars"></i></button>
+    <button class="menu-toggle" id="menuToggle" title="Menu" aria-label="Open menu"><i class="fas fa-bars"></i></button>
   </div>
 </nav>
 
@@ -809,18 +816,6 @@
           <div class="r-desc">Protocols, distributed ledgers, and node architecture</div>
         </div>
       </div>
-
-      <div class="research-subheader reveal">// FUNDED RESEARCH PROJECTS</div>
-      <div class="research-list reveal">
-        <div class="research-row">
-          <div class="r-title">XR-Sense <span class="r-meta">Horizon Europe · 2026 — 2029</span></div>
-          <div class="r-desc">Distributed graphics state, real-time synchronisation of shared VR experiences, and distributed graphics operations. <a href="#projects" class="r-link">Project details →</a></div>
-        </div>
-        <div class="research-row">
-          <div class="r-title">Skyline Reporting <span class="r-meta">Archimedes R.U. · Athena R.C. · 2025 — 2026</span></div>
-          <div class="r-desc">Data structures for skyline (Pareto-front) reporting in computational geometry, built on the Micro-Macro technique over van Emde Boas foundations. Paper forthcoming. <a href="#projects" class="r-link">Project details →</a></div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -828,30 +823,6 @@
     <div class="container">
       <div class="eyebrow reveal">05 — Publications</div>
       <h2 class="reveal"><span class="em">Selected</span> research output.</h2>
-
-      <div class="pub-card reveal">
-        <div>
-          <div class="pub-title">Beyond the Unbalanced Supersaturation Conjecture: Lossy Supersaturation <i class="fas fa-plus expand-icon"></i></div>
-          <div class="pub-authors">Vasileios Nakos, Hung Q. Ngo, <span class="me">Andreas Panayi</span></div>
-          <div class="pub-venue">Expected to be submitted to an A* computer science conference</div>
-          <div class="pub-abstract">
-            Extremal graph theory and fine-grained algorithms on even-length cycles. The paper is currently being written.
-          </div>
-        </div>
-        <div class="pub-status writing">In Writing</div>
-      </div>
-
-      <div class="pub-card reveal">
-        <div>
-          <div class="pub-title">An Autonomous Reconfiguration Agent for Dynamic Distributed Shared Memory <i class="fas fa-plus expand-icon"></i></div>
-          <div class="pub-authors"><span class="me">Andreas Panayi</span> · Algolysis Ltd</div>
-          <div class="pub-venue">Applied paper · Expected to be submitted to a workshop</div>
-          <div class="pub-abstract">
-            Presents an algorithm, run as an agent, that manages the nodes of a dynamic distributed shared memory system and carries out reconfiguration automatically. The agent decides when to reconfigure as nodes join, leave, or fail, and how to execute the reconfiguration. Part of my research and engineering work at Algolysis Ltd. Working title; the paper is currently being written.
-          </div>
-        </div>
-        <div class="pub-status writing">In Writing</div>
-      </div>
 
       <div class="pub-card reveal">
         <div>
@@ -878,6 +849,30 @@
           </div>
         </div>
         <div class="pub-status accepted">Accepted · Pergamos 2026</div>
+      </div>
+
+      <div class="pub-card reveal">
+        <div>
+          <div class="pub-title">Beyond the Unbalanced Supersaturation Conjecture: Lossy Supersaturation <i class="fas fa-plus expand-icon"></i></div>
+          <div class="pub-authors">Vasileios Nakos, Hung Q. Ngo, <span class="me">Andreas Panayi</span></div>
+          <div class="pub-venue">Expected to be submitted to an A* computer science conference</div>
+          <div class="pub-abstract">
+            Extremal graph theory and fine-grained algorithms on even-length cycles. The paper is currently being written.
+          </div>
+        </div>
+        <div class="pub-status writing">In Writing</div>
+      </div>
+
+      <div class="pub-card reveal">
+        <div>
+          <div class="pub-title">An Autonomous Reconfiguration Agent for Dynamic Distributed Shared Memory <i class="fas fa-plus expand-icon"></i></div>
+          <div class="pub-authors"><span class="me">Andreas Panayi</span> · Algolysis Ltd</div>
+          <div class="pub-venue">Applied paper · Expected to be submitted to a workshop</div>
+          <div class="pub-abstract">
+            Presents an algorithm, run as an agent, that manages the nodes of a dynamic distributed shared memory system and carries out reconfiguration automatically. The agent decides when to reconfigure as nodes join, leave, or fail, and how to execute the reconfiguration. Part of my research and engineering work at Algolysis Ltd. Working title; the paper is currently being written.
+          </div>
+        </div>
+        <div class="pub-status writing">In Writing</div>
       </div>
     </div>
   </section>
@@ -1119,7 +1114,7 @@
         <a href="mailto:andreaspanayi8@gmail.com"><i class="fas fa-envelope"></i> andreaspanayi8@gmail.com</a>
         <a href="tel:+35796614842"><i class="fas fa-phone"></i> +357 96614842</a>
         <a href="tel:+306945202600"><i class="fas fa-phone"></i> +30 6945202600</a>
-        <a href="#"><i class="fas fa-location-dot"></i> Athens · Limassol</a>
+        <span class="contact-loc"><i class="fas fa-location-dot"></i> Athens · Limassol</span>
       </div>
     </div>
   </section>
@@ -1186,9 +1181,17 @@
     themeIcon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
   }
 
+  // Size the canvas in device pixels (capped at 2x) so lines stay sharp on retina screens and phones;
+  // drawing code keeps working in CSS pixels through the transform.
   function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   // Generate complex, large graph components
@@ -1370,6 +1373,12 @@
     return 'fa-file';
   }
 
+  // File and folder names go into HTML attributes and URLs, so escape / encode them
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function encodePath(p) { return p.split('/').map(encodeURIComponent).join('/'); }
+
   const hiddenFiles = ['index.html', 'manifest.json', 'og-image.png', 'README.md', 'LICENSE', 'Panayi Andreas.webp', 'sitemap.xml'];
   const hiddenDirs = ['old_html', 'build'];
   const hiddenExtensions = ['.aux', '.log', '.out', '.synctex.gz', '.toc'];
@@ -1388,7 +1397,7 @@
             <button class="tree-folder-header" data-folder-id="${id}">
               <i class="fas fa-chevron-right toggle-icon"></i>
               <i class="fas fa-folder folder-icon"></i>
-              <span>${dir.name}</span>
+              <span>${escapeHtml(dir.name)}</span>
             </button>
             <div class="tree-children">
               ${renderNode(dir, level + 1)}
@@ -1405,9 +1414,9 @@
         const filePath = path === '.' ? file : `${path}/${file}`;
         const icon = getFileIcon(file);
         htmlStr += `
-          <button class="tree-file" data-file-path="${filePath}" data-file-name="${file}">
+          <button class="tree-file" data-file-path="${escapeHtml(filePath)}" data-file-name="${escapeHtml(file)}">
             <i class="fas ${icon} file-icon"></i>
-            <span>${file}</span>
+            <span>${escapeHtml(file)}</span>
           </button>
         `;
       });
@@ -1421,16 +1430,17 @@
   };
 
   window.openFileModal = (filePath, fileName) => {
+    const url = encodePath(filePath);
     fileModalName.textContent = fileName;
-    fileModalDownload.href = filePath;
-    fileModalOpen.href = filePath;
+    fileModalDownload.href = url;
+    fileModalOpen.href = url;
     fileModalBody.innerHTML = '<div class="modal-loader">Loading...</div>';
     fileModal.classList.add('active');
     document.body.classList.add('no-scroll');
     setTimeout(() => fileModalDownload.focus(), 100);
 
     if (fileName.endsWith('.pdf')) {
-      fileModalBody.innerHTML = `<iframe src="${filePath}" frameborder="0" style="width:100%; height:100%;"></iframe>`;
+      fileModalBody.innerHTML = `<iframe src="${url}" frameborder="0" style="width:100%; height:100%;"></iframe>`;
     } else if (
       fileName.endsWith('.py') ||
       fileName.endsWith('.tex') ||
@@ -1439,7 +1449,7 @@
       fileName.endsWith('.csv') ||
       fileName.endsWith('.md')
     ) {
-      fetch(filePath)
+      fetch(url)
         .then(res => res.text())
         .then(text => {
           const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1553,9 +1563,14 @@
   const sections = Array.from(document.querySelectorAll('section[id]'));
   const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
 
+  // Phones fire 'resize' when the address bar hides or shows while scrolling (height only).
+  // Re-randomize the background graphs only when the width really changes, so they don't jump.
+  let lastWidth = window.innerWidth;
   window.addEventListener('resize', () => {
+    const widthChanged = window.innerWidth !== lastWidth;
+    lastWidth = window.innerWidth;
     resize();
-    initNodes();
+    if (widthChanged) initNodes();
   });
 
   window.addEventListener('scroll', () => {
@@ -1603,14 +1618,29 @@
     });
   });
 
+  // Publication cards expand on click / Enter / Space. Links inside a card (ACM DL, arXiv, ...)
+  // must keep working on their own: they don't toggle the card, and Enter on them still opens them.
+  // While a card is collapsed its links are hidden, so they're taken out of the Tab order.
+  function setPubExpanded(card, expanded) {
+    card.classList.toggle('expanded', expanded);
+    card.setAttribute('aria-expanded', String(expanded));
+    card.querySelectorAll('.pub-abstract a').forEach(a => {
+      if (expanded) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1');
+    });
+  }
   document.querySelectorAll('.pub-card').forEach(card => {
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
-    card.addEventListener('click', () => card.classList.toggle('expanded'));
+    setPubExpanded(card, false);
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      setPubExpanded(card, !card.classList.contains('expanded'));
+    });
     card.addEventListener('keydown', (e) => {
+      if (e.target !== card) return;
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        card.classList.toggle('expanded');
+        setPubExpanded(card, !card.classList.contains('expanded'));
       }
     });
   });
