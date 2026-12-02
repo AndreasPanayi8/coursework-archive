@@ -240,15 +240,16 @@
   .edu-details { grid-column: 1; grid-row: 3; font-size: 14px; color: var(--ink-soft); line-height: 1.6; margin-top: 8px; }
   .edu-details strong { color: var(--ink); font-weight: 500; }
 
-  .honor-cards { display: flex; flex-direction: column; gap: 20px; }
-  .honor-card {padding: 28px;border: 1px solid var(--line);border-radius: 16px;background: linear-gradient(160deg, var(--surface), var(--bg-2));transition: all .3s ease;position: relative;overflow: hidden;}
-  .honor-card::before {content: '';position: absolute;top: 0;left: 0;width: 4px;height: 100%;background: var(--gold);opacity: 0.5;transition: opacity .3s;}
-  .honor-card:hover {transform: translateY(-4px);border-color: rgba(212,165,72,0.3);box-shadow: 0 10px 30px rgba(0,0,0,0.2);}
-  .honor-card:hover::before { opacity: 1; }
-  .honor-card .h-icon { font-size: 24px; color: var(--gold); margin-bottom: 16px; }
-  .honor-card .h-name { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
-  .honor-card .h-desc { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.5; }
-  .honor-card .h-year {font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--gold);background: rgba(212,165,72,0.1); padding: 4px 10px; border-radius: 100px; display: inline-block;}
+  /* Scholarships: quiet list (same language as the Research interests block) */
+  .honor-cards { display: flex; flex-direction: column; }
+  .honor-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--teal); display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .honor-label::before { content: ''; width: 32px; height: 1px; background: var(--teal); }
+  .honor-card { display: grid; grid-template-columns: auto 1fr auto; column-gap: 14px; row-gap: 2px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .honor-card:last-child { border-bottom: none; }
+  .honor-card .h-icon { grid-row: 1 / span 2; width: 14px; text-align: center; font-size: 13px; color: var(--gold); opacity: 0.8; }
+  .honor-card .h-name { grid-column: 2; font-size: 15px; font-weight: 500; color: var(--ink); }
+  .honor-card .h-desc { grid-column: 2; grid-row: 2; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; }
+  .honor-card .h-year { grid-column: 3; grid-row: 1; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--gold); white-space: nowrap; }
 
   .research-subheader {font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--teal);margin: 40px 0 20px; letter-spacing: 0.1em; text-transform: uppercase;border-left: 3px solid var(--teal); padding-left: 12px;}
   .research-subheader:first-of-type { margin-top: 0; }
@@ -705,6 +706,7 @@
         </div>
         <div class="reveal">
           <div class="honor-cards">
+            <div class="honor-label">Scholarships</div>
             <div class="honor-card">
               <i class="fas fa-award h-icon"></i>
               <div class="h-name">Cyprus State Scholarships Foundation</div>
