@@ -201,7 +201,7 @@
   .scroll-cue .line::after{content:'';position:absolute;left:0;top:0;width:30px;height:100%;background:var(--gold);animation:slide 2.5s ease-in-out infinite;}
   @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
 
-  .about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:center}
+  .about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start}
   .about-portrait {aspect-ratio: 1 / 1;max-width: 320px;width: 100%;border-radius: 12px;background: var(--surface);border: 1px solid var(--line-strong);position: relative;overflow: hidden;display: flex;box-shadow: 0 20px 50px rgba(0,0,0,0.3);}
   .portrait-img {width: 100%;height: 100%;object-fit: cover;object-position: center top;transform: scale(1.05);transition: transform 0.5s ease, filter 0.5s ease;filter: contrast(1.05) saturate(0.9);}
   .about-portrait:hover .portrait-img {transform: scale(1.1);}
@@ -209,6 +209,17 @@
   .about-text p{font-size:18px;margin-bottom:24px;color:var(--ink-soft);font-family:'Fraunces',serif;font-weight:300;line-height:1.6;}
   .about-text p .hl{color:var(--gold-soft);font-style:italic}
   .about-text p:first-of-type::first-letter{font-size:64px;float:left;line-height:0.9;padding:6px 12px 0 0;color:var(--gold);font-weight:400;}
+
+  /* Research interests: sub-block of Profile, two groups side by side */
+  .interests{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);}
+  .interests-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+  .interests-label::before{content:'';width:32px;height:1px;background:var(--teal)}
+  .interests-groups{display:grid;grid-template-columns:1fr 1fr;gap:28px 44px;}
+  .interests-group-title{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+  .interests dl{display:flex;flex-direction:column;gap:14px;}
+  .interests dt{font-size:15px;font-weight:500;color:var(--ink);line-height:1.35;}
+  .interests dd{font-size:13.5px;color:var(--ink-soft);line-height:1.5;margin-top:2px;}
+  @media (max-width:640px){ .interests-groups{grid-template-columns:1fr} }
 
   /* Education & Honors Styles - Grid Layout */
   .edu-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: start; padding: 0; }
@@ -529,7 +540,6 @@
     <a href="#about" class="drawer-link">About</a>
     <a href="#education" class="drawer-link">Education</a>
     <a href="#experience" class="drawer-link">Experience</a>
-    <a href="#research" class="drawer-link">Research</a>
     <a href="#publications" class="drawer-link">Publications</a>
     <a href="#projects" class="drawer-link">Engineering</a>
     <a href="#skills" class="drawer-link">Skills</a>
@@ -555,7 +565,6 @@
     <a href="#about">About</a>
     <a href="#education">Education</a>
     <a href="#experience">Experience</a>
-    <a href="#research">Research</a>
     <a href="#publications">Publications</a>
     <a href="#projects">Engineering</a>
     <a href="#skills">Skills</a>
@@ -632,9 +641,34 @@
           <img src="Panayi Andreas.webp" alt="Andreas Panayi" class="portrait-img" width="502" height="497" loading="lazy" decoding="async" />
         </div>
         <div class="about-text reveal">
-          <p>I hold a BSc in Mathematics from the National and Kapodistrian University of Athens and an M.S. in Theoretical Computer Science (ALMA) jointly offered by the National and Kapodistrian University of Athens and the National Technical University of Athens.</p>
-          <p>My coursework spans both theoretical and applied domains. On the theoretical side, I focus on advanced algorithms and data structures, graph theory, and computational complexity. On the applied side, I have studied supervised and unsupervised machine learning, algorithmic data science, and blockchain foundations.</p>
-          <p>My current research focuses on fine-grained and parameterized algorithms, dynamic and geometric data structures, and extremal graph theory. On the applied side, my research interests are in data management, big data, machine learning, and algorithmic applications.</p>
+          <p>I hold a BSc in Mathematics from the National and Kapodistrian University of Athens and an M.Sc. in Theoretical Computer Science (ALMA), offered jointly by the National and Kapodistrian University of Athens and the National Technical University of Athens. I now work as a Research Engineer at Algolysis Ltd, where my work spans research and systems engineering.</p>
+          <p>Outside work, sport has always been a big part of my life. I am a former track and field champion and represented Cyprus internationally in the 400m hurdles. These days I stay active with the gym, football and almost any other sport. I enjoy watching football and spending time with my friends, family and pets.</p>
+
+          <div class="interests">
+            <div class="interests-label">Research interests</div>
+            <div class="interests-groups">
+              <div class="interests-group">
+                <div class="interests-group-title">Theoretical Computer Science</div>
+                <dl>
+                  <div><dt>Algorithm Design</dt><dd>Fine-grained and parameterized algorithms</dd></div>
+                  <div><dt>Data Structures</dt><dd>Geometric and dynamic data structures</dd></div>
+                  <div><dt>Graph Theory</dt><dd>Extremal and structural</dd></div>
+                  <div><dt>Complexity Theory</dt><dd>Structural and communication complexity</dd></div>
+                  <div><dt>Database Theory</dt><dd>Query optimization, worst-case optimal joins</dd></div>
+                </dl>
+              </div>
+              <div class="interests-group">
+                <div class="interests-group-title">Applied Computer Science</div>
+                <dl>
+                  <div><dt>Distributed Systems</dt><dd>Consensus, distributed shared memory, database management systems</dd></div>
+                  <div><dt>Machine Learning</dt><dd>Statistical models, supervised and unsupervised</dd></div>
+                  <div><dt>Algorithmic Data Science</dt><dd>Recommendation systems, streaming and sketching</dd></div>
+                  <div><dt>Big Data</dt><dd>Data compression, reduction, sampling, and decay</dd></div>
+                  <div><dt>Blockchains</dt><dd>Protocols, distributed ledgers, and node architecture</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -768,60 +802,10 @@
     </div>
   </section>
 
-  <section id="research">
-    <div class="container">
-      <div class="eyebrow reveal">04 — Research Interests</div>
-      <h2 class="reveal">Where <span class="em">mathematics</span> meets computation.</h2>
-
-      <div class="research-subheader reveal">// THEORETICAL COMPUTER SCIENCE</div>
-      <div class="research-list reveal">
-        <div class="research-row">
-          <div class="r-title">Algorithm Design</div>
-          <div class="r-desc">Fine-grained and parameterized algorithms</div>
-        </div>
-        <div class="research-row">
-          <div class="r-title">Data Structures</div>
-          <div class="r-desc">Geometric and dynamic data structures</div>
-        </div>
-        <div class="research-row">
-          <div class="r-title">Graph Theory</div>
-          <div class="r-desc">Extremal and structural</div>
-        </div>
-        <div class="research-row">
-          <div class="r-title">Complexity Theory</div>
-          <div class="r-desc">Structural and communication complexity</div>
-        </div>
-      </div>
-
-      <div class="research-subheader reveal">// APPLIED COMPUTER SCIENCE</div>
-      <div class="research-list reveal">
-        <div class="research-row">
-          <div class="r-title">Engineering</div>
-          <div class="r-desc">Research, systems, and database engineering</div>
-        </div>
-        <div class="research-row">
-          <div class="r-title">Big Data</div>
-          <div class="r-desc">Data compression, reduction, sampling, and decay</div>
-        </div>
-        <div class="research-row">
-          <div class="r-title">Machine Learning</div>
-          <div class="r-desc">Statistical models, supervised and unsupervised</div>
-        </div>
-        <div class="research-row">
-          <div class="r-title">Distributed Systems</div>
-          <div class="r-desc">Consensus, distributed shared memory, database management systems</div>
-        </div>
-        <div class="research-row">
-          <div class="r-title">Blockchains</div>
-          <div class="r-desc">Protocols, distributed ledgers, and node architecture</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section id="publications">
     <div class="container">
-      <div class="eyebrow reveal">05 — Publications</div>
+      <div class="eyebrow reveal">04 — Publications</div>
       <h2 class="reveal"><span class="em">Selected</span> research output.</h2>
 
       <div class="pub-card reveal">
@@ -879,7 +863,7 @@
 
   <section id="projects">
     <div class="container">
-      <div class="eyebrow reveal">06 — Engineering</div>
+      <div class="eyebrow reveal">05 — Engineering</div>
       <h2 class="reveal">Engineering <span class="em">projects</span> and software implementations.</h2>
 
       <div class="proj-category reveal">
@@ -991,7 +975,7 @@
 
   <section id="skills">
     <div class="container">
-      <div class="eyebrow reveal">07 — Technical Skills</div>
+      <div class="eyebrow reveal">06 — Technical Skills</div>
       <h2 class="reveal">Technical <span class="em">skills</span> and core competencies.</h2>
       
       <div class="skills-container reveal">
@@ -1045,7 +1029,7 @@
 
   <section id="beyond">
     <div class="container">
-      <div class="eyebrow reveal">08 — Beyond the Code</div>
+      <div class="eyebrow reveal">07 — Beyond the Code</div>
       <h2 class="reveal">Athletics, <span class="em">service</span>, and more.</h2>
       <div class="beyond-grid">
         <div class="beyond-card athletics reveal">
@@ -1075,7 +1059,7 @@
 
   <section id="library">
     <div class="container">
-      <div class="eyebrow reveal">09 — The Library</div>
+      <div class="eyebrow reveal">08 — The Library</div>
       <h2 class="reveal">The <span class="em">Coursework</span> Archive.</h2>
       <p style="margin-bottom: 40px; max-width: 700px; color: var(--ink-soft); font-family: 'Fraunces', serif; font-size: 18px;" class="reveal">
         A live, interactive map of my academic and research repository. Click through the directories to explore notes, solved exercises, code implementations, and presentation slides.
@@ -1096,7 +1080,7 @@
 
   <section id="contact" class="contact">
     <div class="container">
-      <div class="eyebrow reveal" style="justify-content:center">10 — Let's Talk</div>
+      <div class="eyebrow reveal" style="justify-content:center">09 — Let's Talk</div>
       <h2 class="reveal">Always <span class="em" style="font-style:italic">curious</span>.<br>Always <span class="em" style="font-style:italic">exploring</span>.</h2>
       <p class="lead reveal">Open to research collaborations and engineering opportunities where theoretical depth meets real-world systems.</p>
       <div class="contact-actions reveal">
@@ -1516,7 +1500,6 @@
       { name: 'Go to Profile', icon: 'fa-user', target: '#about', tag: 'Nav' },
       { name: 'Go to Education', icon: 'fa-graduation-cap', target: '#education', tag: 'Nav' },
       { name: 'Go to Experience', icon: 'fa-briefcase', target: '#experience', tag: 'Nav' },
-      { name: 'Go to Research Interests', icon: 'fa-flask', target: '#research', tag: 'Nav' },
       { name: 'Go to Publications', icon: 'fa-book', target: '#publications', tag: 'Nav' },
       { name: 'Go to Engineering Projects', icon: 'fa-code', target: '#projects', tag: 'Nav' },
       { name: 'Go to Skills', icon: 'fa-layer-group', target: '#skills', tag: 'Nav' },
